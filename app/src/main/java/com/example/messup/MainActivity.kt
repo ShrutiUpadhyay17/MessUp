@@ -9,6 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -37,6 +38,8 @@ class MainActivity : ComponentActivity() {
 fun AppNavigation() {
     val navController = rememberNavController()
     val auth = FirebaseAuth.getInstance()
+
+    val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
     val startDestination = if (auth.currentUser == null) "login" else {
         val userEmail = auth.currentUser?.email
         if (userEmail != null) {
@@ -58,7 +61,9 @@ fun AppNavigation() {
         }
     }
 
+
     NavHost(navController = navController, startDestination = startDestination) {
+        composable("signup") { SignupScreen(navController) }
         composable("login") { LoginScreen(navController) }
         composable("home") { HomeScreen(navController) }
         composable("menu") { MenuScreen(navController) }
@@ -66,7 +71,8 @@ fun AppNavigation() {
         composable("feedback") { FeedbackScreen(navController) }
         composable("leave") { LeaveScreen(navController) }
         composable("announcements") { AnnouncementsScreen(navController) }
-        composable("admin") { AdminScreen(navController) }
+        composable("admin_login") { AdminScreen(navController) }
+
         composable("manage_feedbacks") {
             val drawerState = rememberDrawerState(DrawerValue.Closed)
             ManageFeedbacksScreen(navController, drawerState)
@@ -79,5 +85,6 @@ fun AppNavigation() {
             val drawerState = rememberDrawerState(DrawerValue.Closed)
             ManageAnnouncementsScreen(navController, drawerState)
         }
+
     }
 }

@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "697897474235",
-    "project_id": "messup-15910",
-    "storage_bucket": "messup-15910.firebasestorage.app"
+    "project_number": "767540807849",
+    "project_id": "messup-d3d85",
+    "storage_bucket": "messup-d3d85.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:697897474235:android:ee5e3148b86f7db95cb19e",
+        "mobilesdk_app_id": "1:767540807849:android:9f22bdef441669213241b8",
         "android_client_info": {
           "package_name": "com.example.messup"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDPCWHIjb4RKm5qu1Xamkaq5JcRowkj-Oc"
+          "current_key": "AIzaSyCNiB-z-33r_zdeWJqlp4Axa5dDO7slNvw"
         }
       ],
       "services": {
